@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>أقوى تطبيق دراسة جزائري</title>
+<style>
+body{font-family:Arial;margin:0;background:#eef2f7;text-align:center;}
+header{background:#0d47a1;color:white;padding:20px;font-size:28px;}
+button{padding:12px 20px;margin:10px;border:none;background:#0d47a1;color:white;border-radius:8px;cursor:pointer;font-size:16px;}
+button:hover{background:#1565c0;}
+.subject{display:inline-block;margin:15px;}
+.subject img{width:100px;height:100px;}
+.card{background:white;margin:20px auto;padding:20px;width:80%;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.15);}
+footer{background:#111;color:white;padding:15px;margin-top:40px;}
+a{display:block;margin:5px;font-size:18px;color:#0d47a1;text-decoration:none;}
+a:hover{color:#1565c0;}
+</style>
+</head>
+<body>
+
+<header>
+📚 أقوى تطبيق دراسة جزائري
+</header>
+
+<div id="levels">
+<h2>اختر مستواك الدراسي</h2>
+<button onclick="showSubjects()">ابتدائي</button>
+<button onclick="showSubjects()">متوسط</button>
+<button onclick="showSubjects()">ثانوي</button>
+</div>
+
+<div id="subjects" style="display:none">
+<h2>اختر المادة</h2>
+
+<div class="subject">
+<img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png"><br>
+<button onclick="subject('math')">رياضيات</button>
+</div>
+
+<div class="subject">
+<img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png"><br>
+<button onclick="subject('science')">علوم</button>
+</div>
+
+<div class="subject">
+<img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png"><br>
+<button onclick="subject('physics')">فيزياء</button>
+</div>
+
+<div class="subject">
+<img src="https://cdn-icons-png.flaticon.com/512/2910/2910766.png"><br>
+<button onclick="subject('chemistry')">كيمياء</button>
+</div>
+
+<div class="subject">
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png"><br>
+<button onclick="subject('arabic')">لغة عربية</button>
+</div>
+
+<div class="subject">
+<img src="https://cdn-icons-png.flaticon.com/512/197/197374.png"><br>
+<button onclick="subject('english')">لغة إنجليزية</button>
+</div>
+
+<div class="subject">
+<img src="https://cdn-icons-png.flaticon.com/512/197/197406.png"><br>
+<button onclick="subject('french')">لغة فرنسية</button>
+</div>
+
+<div class="subject">
+<img src="https://cdn-icons-png.flaticon.com/512/201/201623.png"><br>
+<button onclick="subject('history')">تاريخ</button>
+</div>
+
+<div class="subject">
+<img src="https://cdn-icons-png.flaticon.com/512/854/854878.png"><br>
+<button onclick="subject('geo')">جغرافيا</button>
+</div>
+
+<div class="subject">
+<img src="https://cdn-icons-png.flaticon.com/512/3062/3062634.png"><br>
+<button onclick="subject('islam')">تربية إسلامية</button>
+</div>
+
+<div class="subject">
+<img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png"><br>
+<button onclick="subject('philosophy')">فلسفة</button>
+</div>
+
+<div class="subject">
+<img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png"><br>
+<button onclick="subject('it')">إعلام آلي</button>
+</div>
+
+</div>
+
+<div id="content"></div>
+
+<footer>
+المبرمج اريج لبيض
+</footer>
+
+<script>
+function showSubjects(){
+document.getElementById("levels").style.display="none";
+document.getElementById("subjects").style.display="block";
+}
+
+function subject(name){
+let phrases = [
+  "أنت قادر على تحقيق كل شيء 💪",
+  "استمر، التفوق قريب جدًا ✨",
+  "كل درس تتعلمه يقربك من أحلامك 🎓",
+  "أحسنت! تعلم اليوم يجعلك أقوى غدًا 📚",
+  "كل خطوة صغيرة مهمة، لا تتوقف 🚀"
+];
+let phrase = phrases[Math.floor(Math.random() * phrases.length)];
+
+let html="";
+if(name=="math"){html=`<div class="card"><h2>📖 ملخص الرياضيات</h2><p>الرياضيات: الجمع، الطرح، الضرب، القسمة، والمعادلات.</p><h3>💬 عبارة تشجيعية</h3><p>${phrase}</p><h3>📺 قنوات تعليمية</h3><a href="https://youtube.com">رياضيات ببساطة</a><a href="https://youtube.com">الأستاذ نور الدين</a><h3>🧠 لعبة ذكاء</h3><p>ما نتيجة 14 × 7؟</p><button onclick="alert('خطأ')">90</button><button onclick="alert('صحيح')">98</button><button onclick="alert('خطأ')">88</button></div>`;}
+if(name=="science"){html=`<div class="card"><h2>📖 ملخص العلوم</h2><p>العلوم: الجسم البشري، الجهاز التنفسي، الجهاز الهضمي، والكائنات الحية.</p><h3>💬 عبارة تشجيعية</h3><p>${phrase}</p><h3>📺 قنوات تعليمية</h3><a href="https://youtube.com">علوم الطبيعة</a><a href="https://youtube.com">تعلم العلوم</a><h3>🧠 لعبة ذكاء</h3><p>أي عضو يضخ الدم؟</p><button onclick="alert('صحيح')">القلب</button><button onclick="alert('خطأ')">الرئة</button><button onclick="alert('خطأ')">المعدة</button></div>`;}
+if(name=="physics"){html=`<div class="card"><h2>📖 ملخص الفيزياء</h2><p>الفيزياء: الحركة، القوى، الطاقة، والضوء.</p><h3>💬 عبارة تشجيعية</h3><p>${phrase}</p><h3>📺 قنوات تعليمية</h3><a href="https://youtube.com">فيزياء ببساطة</a><h3>🧠 لعبة ذكاء</h3><p>سرعة الضوء تقريبًا؟</p><button onclick="alert('خطأ')">150000 كم/ث</button><button onclick="alert('صحيح')">300000 كم/ث</button><button onclick="alert('خطأ')">500000 كم/ث</button></div>`;}
+if(name=="chemistry"){html=`<div class="card"><h2>📖 ملخص الكيمياء</h2><p>الكيمياء: الذرات، العناصر، التفاعلات الكيميائية.</p><h3>💬 عبارة تشجيعية</h3><p>${phrase}</p><h3>📺 قنوات تعليمية</h3><a href="https://youtube.com">كيمياء ببساطة</a><h3>🧠 لعبة ذكاء</h3><p>H₂O يمثل؟</p><button onclick="alert('صحيح')">ماء</button><button onclick="alert('خطأ')">أكسجين</button><button onclick="alert('خطأ')">هيدروجين</button></div>`;}
+if(name=="arabic"){html=`<div class="card"><h2>📖 ملخص اللغة العربية</h2><p>اللغة العربية: الاسم، الفعل، الحرف، والإملاء.</p><h3>💬 عبارة تشجيعية</h3><p>${phrase}</p><h3>📺 قنوات تعليمية</h3><a href="https://youtube.com">تعلم العربية</a><h3>🧠 لعبة ذكاء</h3><p>كلمة "يكتب" نوعها؟</p><button onclick="alert('صحيح')">فعل</button><button onclick="alert('خطأ')">اسم</button><button onclick="alert('خطأ')">حرف</button></div>`;}
+if(name=="english"){html=`<div class="card"><h2>📖 ملخص اللغة الإنجليزية</h2><p>اللغة الإنجليزية: قواعد، مفردات، محادثة.</p><h3>💬 عبارة تشجيعية</h3><p>${phrase}</p><h3>📺 قنوات تعليمية</h3><a href="https://youtube.com">Learn English Easily</a><h3>🧠 لعبة ذكاء</h3><p>Translate "كتاب" to English?</p><button onclick="alert('صحيح')">Book</button><button onclick="alert('خطأ')">Pen</button></div>`;}
+if(name=="french"){html=`<div class="card"><h2>📖 ملخص اللغة الفرنسية</h2><p>اللغة الفرنسية: قواعد، مفردات، محادثة.</p><h3>💬 عبارة تشجيعية</h3><p>${phrase}</p><h3>📺 قنوات تعليمية</h3><a href="https://youtube.com">Apprendre le français</a></div>`;}
+if(name=="history"){html=`<div class="card"><h2>📖 ملخص التاريخ</h2><p>الجزائر: الاستقلال سنة 1962 بعد الثورة ضد الاستعمار الفرنسي.</p><h3>💬 عبارة تشجيعية</h3><p>${phrase}</p><h3>📺 قنوات تعليمية</h3><a href="https://youtube.com">التاريخ الجزائري</a></div>`;}
+if(name=="geo"){html=`<div class="card"><h2>📖 ملخص الجغرافيا</h2><p>الكرة الأرضية، القارات، الدول، المناخ.</p><h3>💬 عبارة تشجيعية</h3><p>${phrase}</p><h3>📺 قنوات تعليمية</h3><a href="https://youtube.com">جغرافيا بسهولة</a></div>`;}
+if(name=="islam"){html=`<div class="card"><h2>📖 ملخص التربية الإسلامية</h2><p>العبادات، الأخلاق، القرآن، السنة.</p><h3>💬 عبارة تشجيعية</h3><p>${phrase}</p><h3>📺 قنوات تعليمية</h3><a href="https://youtube.com">تربية إسلامية</a></div>`;}
+if(name=="philosophy"){html=`<div class="card"><h2>📖 ملخص الفلسفة</h2><p>الفلسفة: التفكير النقدي، الأسئلة الكبرى، المنطق.</p><h3>💬 عبارة تشجيعية</h3><p>${phrase}</p><h3>📺 قنوات تعليمية</h3><a href="https://youtube.com">فلسفة ببساطة</a></div>`;}
+if(name=="it"){html=`<div class="card"><h2>📖 ملخص الإعلام الآلي</h2><p>الكمبيوتر، البرمجة، الانترنت، التطبيقات.</p><h3>💬 عبارة تشجيعية</h3><p>${phrase}</p><h3>📺 قنوات تعليمية</h3><a href="https://youtube.com">تعلم الإعلام الآلي</a></div>`;}
+
+document.getElementById("content").innerHTML=html;
+}
+</script>
+
+</body>
+</html>
